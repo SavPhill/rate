@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Rate Update</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50 flex items-center justify-center">
+
+  <!-- Blank page with a single button -->
+  <button id="updateBtn"
+    class="px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold shadow hover:bg-blue-700 active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
+    Update Rate
+  </button>
+
+  <!-- Progress bar stuck to bottom -->
+  <div id="progressWrap"
+    class="fixed bottom-0 left-0 right-0 hidden bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] p-4">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex justify-between mb-2 text-sm font-semibold text-gray-700">
+        <span id="progressLabel">Updating rates...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="w-full h-6 bg-gray-200 rounded-full overflow-hidden">
+        <div id="progressBar"
+          class="h-full w-0 bg-blue-600 rounded-full transition-all duration-150 ease-linear"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('updateBtn');
+    const wrap = document.getElementById('progressWrap');
+    const bar = document.getElementById('progressBar');
+    const pct = document.getElementById('progressPct');
+    const label = document.getElementById('progressLabel');
+
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      wrap.classList.remove('hidden');
+      bar.classList.remove('bg-green-600');
+      bar.classList.add('bg-blue-600');
+      label.textContent = 'Updating rates...';
+
+      let progress = 0;
+      const timer = setInterval(() => {
+        progress = Math.min(100, progress + Math.random() * 8);
+        bar.style.width = progress + '%';
+        pct.textContent = Math.floor(progress) + '%';
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          label.textContent = 'Bulk update complete!';
+          bar.classList.replace('bg-blue-600', 'bg-green-600');
+
+          setTimeout(() => {
+            wrap.classList.add('hidden');
+            bar.style.width = '0%';
+            pct.textContent = '0%';
+            btn.disabled = false;
+          }, 1500);
+        }
+      }, 150);
+    });
+  </script>
+</body>
+</html>
